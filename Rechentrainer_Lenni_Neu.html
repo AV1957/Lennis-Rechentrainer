@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🌟 Lenni's Rechentrainer 🌟</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(#7dd3fc,#fef9c3);
+    text-align:center;
+}
+
+.card{
+    background:white;
+    max-width:800px;
+    margin:20px auto;
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 0 20px rgba(0,0,0,.2);
+}
+
+h1{
+    color:#f97316;
+    font-size:42px;
+}
+
+.settings{
+    margin-bottom:20px;
+}
+
+label{
+    font-size:22px;
+    margin:10px;
+}
+
+input[type=number]{
+    width:80px;
+    font-size:22px;
+    text-align:center;
+}
+
+.task{
+    font-size:70px;
+    font-weight:bold;
+    color:#2563eb;
+    margin:30px;
+}
+
+#answer{
+    width:180px;
+    font-size:38px;
+    text-align:center;
+}
+
+button{
+    font-size:22px;
+    padding:12px 20px;
+    margin:8px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.green{
+    background:#22c55e;
+    color:white;
+}
+
+.blue{
+    background:#3b82f6;
+    color:white;
+}
+
+.result{
+    min-height:90px;
+    font-size:32px;
+    margin-top:20px;
+}
+
+.stats{
+    margin-top:20px;
+    font-size:24px;
+}
+
+#starbar{
+    font-size:40px;
+}
+
+.medal{
+    font-size:60px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🌟 Lenni's Rechentrainer 🌟</h1>
+
+<div class="settings">
+
+Von
+<input id="min" type="number" value="1">
+
+Bis
+<input id="max" type="number" value="10">
+
+<br><br>
+
+<label>
+<input type="radio" name="mode" value="mul" checked>
+Einmaleins
+</label>
+
+<label>
+<input type="radio" name="mode" value="div">
+Division
+</label>
+
+</div>
+
+<div id="task" class="task"></div>
+
+<input id="answer" type="number">
+
+<br><br>
+
+<button class="green" onclick="checkAnswer()">
+✅ Prüfen
+</button>
+
+<button class="blue" onclick="speakTask()">
+🔊 Vorlesen
+</button>
+
+<div id="result" class="result"></div>
+
+<div id="starbar">⭐⭐⭐⭐⭐</div>
+
+<div class="stats">
+
+✅ Richtig:
+<span id="correct">0</span>
+
+|
+
+📚 Aufgaben:
+<span id="total">0</span>
+
+|
+
+📈 Trefferquote:
+<span id="percent">0</span>%
+
+</div>
+
+<div id="medal" class="medal"></div>
+
+</div>
+
+<script>
+
+let currentAnswer=0;
+let correct=0;
+let total=0;
+let waitingForNext=false;
+
+const praise=[
+"🌟 Super gemacht!",
+"🚀 Klasse!",
+"😃 Spitze!",
+"🌈 Toll gerechnet!",
+"🎉 Prima!"
+];
+
+function randomPraise(){
+    return praise[Math.floor(Math.random()*praise.length)];
+}
+
+function updateStats(){
+
+document.getElementById("correct").innerText=correct;
+document.getElementById("total").innerText=total;
+
+let p=0;
+
+if(total>0){
+ p=Math.round(correct/total*100);
+}
+
+document.getElementById("percent").innerText=p;
+
+if(correct>=10){
+document.getElementById("medal").innerHTML=
+"🏆 Mathe-Meister!";
+}
+
+}
+
+function newTask(){
+
+let min=parseInt(document.getElementById("min").value);
+let max=parseInt(document.getElementById("max").value);
+
+if(min<1) min=1;
+if(max<min) max=min;
+
+let a=
+Math.floor(Math.random()*(max-min+1))+min;
+
+let b=
+Math.floor(Math.random()*(max-min+1))+min;
+
+let mode=
+document.querySelector('input[name="mode"]:checked').value;
+
+if(mode==="mul"){
+
+currentAnswer=a*b;
+
+document.getElementById("task").innerHTML=
+a+" × "+b;
+
+}
+else{
+
+currentAnswer=a;
+
+let product=a*b;
+
+document.getElementById("task").innerHTML=
+product+" ÷ "+b;
+
+}
+
+document.getElementById("answer").value="";
+document.getElementById("answer").focus();
+
+document.getElementById("result").innerHTML="";
+
+speakTask();
+
+}
+
+function speakTask(){
+
+let text=
+document.getElementById("task").innerText;
+
+text=text
+.replace("×"," mal ")
+.replace("÷"," geteilt durch ");
+
+speechSynthesis.cancel();
+
+let msg=new SpeechSynthesisUtterance(text);
+
+msg.lang="de-DE";
+msg.rate=0.95;
+
+speechSynthesis.speak(msg);
+
+}
+
+function checkAnswer(){
+
+if(waitingForNext){
+
+waitingForNext=false;
+newTask();
+return;
+
+}
+
+let user=
+parseInt(document.getElementById("answer").value);
+
+total++;
+
+if(user===currentAnswer){
+
+correct++;
+
+document.getElementById("result").innerHTML=
+randomPraise()+
+"<br><small>ENTER für die nächste Aufgabe</small>";
+
+speakText("Super gemacht");
+
+}
+else{
+
+document.getElementById("result").innerHTML=
+"🙂 Die richtige Lösung lautet "+
+currentAnswer+
+"<br><small>ENTER für die nächste Aufgabe</small>";
+
+speakText("Versuch es beim nächsten Mal");
+
+}
+
+updateStats();
+
+waitingForNext=true;
+
+}
+
+function speakText(text){
+
+speechSynthesis.cancel();
+
+let msg=
+new SpeechSynthesisUtterance(text);
+
+msg.lang="de-DE";
+
+speechSynthesis.speak(msg);
+
+}
+
+document.getElementById("answer")
+.addEventListener("keydown",function(event){
+
+if(event.key==="Enter"){
+
+event.preventDefault();
+
+checkAnswer();
+
+}
+
+});
+
+updateStats();
+newTask();
+
+</script>
+
+</body>
+</html>
