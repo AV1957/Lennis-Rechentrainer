@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300">
+
+    <!-- Schatten -->
+    <ellipse cx="160"
+             cy="255"
+             rx="90"
+             ry="20"
+             fill="#00000033"/>
+
+    <!-- Bewegungslinien -->
+    <line x1="30" y1="120" x2="70" y2="120"
+          stroke="#00e5ff" stroke-width="4"/>
+
+    <line x1="10" y1="150" x2="60" y2="150"
+          stroke="#00e5ff" stroke-width="4"/>
+
+    <line x1="25" y1="180" x2="65" y2="180"
+          stroke="#00e5ff" stroke-width="4"/>
+
+    <!-- Skateboard -->
+    <rect x="95"
+          y="220"
+          width="125"
+          height="18"
+          rx="9"
+          fill="#00e5ff"/>
+
+    <circle cx="110"
+            cy="245"
+            r="13"
+            fill="#222"/>
+
+    <circle cx="205"
+            cy="245"
+            r="13"
+            fill="#222"/>
+
+    <!-- Beine -->
+    <line x1="145"
+          y1="165"
+          x2="130"
+          y2="220"
+          stroke="#444"
+          stroke-width="10"/>
+
+    <line x1="175"
+          y1="165"
+          x2="190"
+          y2="220"
+          stroke="#444"
+          stroke-width="10"/>
+
+    <!-- Hoodie -->
+    <rect x="120"
+          y="95"
+          width="85"
+          height="85"
+          rx="15"
+          fill="#ff7b00"/>
+
+    <!-- Arme -->
+    <line x1="120"
+          y1="120"
+          x2="90"
+          y2="140"
+          stroke="#ffcc99"
+          stroke-width="9"/>
+
+    <line x1="205"
+          y1="120"
+          x2="245"
+          y2="95"
+          stroke="#ffcc99"
+          stroke-width="9"/>
+
+    <!-- Kopf -->
+    <circle cx="165"
+            cy="65"
+            r="42"
+            fill="#ffdbac"/>
+
+    <!-- Windgepeitschte blonde Haare -->
+    <path d="
+        M120 70
+        Q145 0 185 30
+        Q205 45 205 70
+        Q160 48 120 70"
+        fill="#f4d03f"/>
+
+    <path d="
+        M115 65
+        Q80 40 60 60
+        Q88 72 115 75"
+        fill="#f4d03f"/>
+
+    <path d="
+        M115 50
+        Q75 15 40 25
+        Q80 55 115 58"
+        fill="#f4d03f"/>
+
+    <!-- Augen -->
+    <circle cx="153"
+            cy="68"
+            r="3"
+            fill="#222"/>
+
+    <circle cx="177"
+            cy="68"
+            r="3"
+            fill="#222"/>
+
+    <!-- Grinsen -->
+    <path d="
+        M148 88
+        Q165 100 182 88"
+        stroke="#222"
+        stroke-width="3"
+        fill="none"/>
+
+    <!-- Rockstar Shirt -->
+    <text x="163"
+          y="145"
+          font-size="18"
+          text-anchor="middle"
+          fill="white"
+          font-family="Arial">
+          🤘
+    </text>
+
+</svg>

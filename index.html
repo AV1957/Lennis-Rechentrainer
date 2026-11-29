@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎸 Lenni Rockstar Mathe Academy</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div class="logo">
+            🎸 LENNI ROCKSTAR
+        </div>
+
+        <div class="logo-sub">
+            MATHE ACADEMY
+        </div>
+
+    </header>
+
+    <!-- DASHBOARD -->
+
+    <section class="dashboard">
+
+        <div class="stat-card">
+            <span class="label">Level</span>
+            <span id="level">ROOKIE</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="label">Gitarren</span>
+            <span id="guitarCount">0</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="label">Highscore</span>
+            <span id="highscore">0</span>
+        </div>
+
+    </section>
+
+    <!-- CHALLENGE -->
+
+    <section class="challenge-card">
+
+        <div class="challenge-title">
+            🔥 Tages-Challenge
+        </div>
+
+        <div id="challengeText">
+            Löse 20 Aufgaben.
+        </div>
+
+        <div class="progressbar">
+            <div id="challengeProgress"></div>
+        </div>
+
+        <div id="challengeCounter">
+            0 / 20
+        </div>
+
+    </section>
+
+    <!-- EINSTELLUNGEN -->
+
+    <section class="settings-card">
+
+        <h2>⚙ Einstellungen</h2>
+
+        <div class="settings-grid">
+
+            <div class="setting">
+                <label>Rechenart</label>
+
+                <select id="operation">
+                    <option value="mix">Mix</option>
+                    <option value="+">Addition</option>
+                    <option value="-">Subtraktion</option>
+                    <option value="*">Multiplikation</option>
+                    <option value="/">Division</option>
+                </select>
+            </div>
+
+            <div class="setting">
+                <label>Klassenstufe</label>
+
+                <select id="grade">
+                    <option value="2">2. Klasse</option>
+                    <option value="3" selected>3. Klasse</option>
+                    <option value="4">4. Klasse</option>
+                    <option value="5">5. Klasse</option>
+                </select>
+            </div>
+
+            <div class="setting">
+                <label>Untergrenze</label>
+
+                <input
+                    type="number"
+                    id="minNumber"
+                    value="1"
+                    min="0">
+            </div>
+
+            <div class="setting">
+                <label>Obergrenze</label>
+
+                <input
+                    type="number"
+                    id="maxNumber"
+                    value="100"
+                    min="10">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SKATERBÜHNE -->
+
+    <section class="skater-stage">
+
+        <div id="skater">
+            <img
+                src="assets/skater_idle.png"
+                alt="Skater">
+        </div>
+
+    </section>
+
+    <!-- AUFGABE -->
+
+    <section class="task-card">
+
+        <div class="task-header">
+            🎯 Deine Aufgabe
+        </div>
+
+        <div id="task" class="task">
+            12 + 8
+        </div>
+
+        <input
+            type="number"
+            id="answer"
+            placeholder="Antwort eingeben">
+
+        <div class="button-row">
+
+            <button id="checkBtn">
+                ✅ Prüfen
+            </button>
+
+            <button id="newBtn">
+                🎲 Neue Aufgabe
+            </button>
+
+            <button id="speakBtn">
+                🔊 Vorlesen
+            </button>
+
+        </div>
+
+        <div id="feedback"></div>
+
+    </section>
+
+    <!-- MEDAILLEN -->
+
+    <section class="medal-card">
+
+        <h2>🏅 Auszeichnungen</h2>
+
+        <div id="medals">
+
+            <div class="medal locked">
+                Erste Aufgabe
+            </div>
+
+            <div class="medal locked">
+                10 Richtige
+            </div>
+
+            <div class="medal locked">
+                Multiprofi
+            </div>
+
+            <div class="medal locked">
+                Rockstar
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- KONFETTI -->
+
+    <div id="confettiContainer"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

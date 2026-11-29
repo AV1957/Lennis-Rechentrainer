@@ -1,0 +1,406 @@
+:root{
+    --bg1:#0b1020;
+    --bg2:#141c35;
+    --primary:#00e5ff;
+    --secondary:#ff7b00;
+    --success:#00ff88;
+    --danger:#ff3b5c;
+    --card:rgba(255,255,255,0.07);
+    --border:rgba(255,255,255,0.12);
+    --text:#ffffff;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at top left,#203060,#0b1020),
+        linear-gradient(135deg,var(--bg1),var(--bg2));
+    color:var(--text);
+    font-family:
+        "Segoe UI",
+        system-ui,
+        sans-serif;
+    padding:20px;
+}
+
+.app{
+    max-width:1200px;
+    margin:auto;
+}
+
+.topbar{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.logo{
+    font-size:clamp(2rem,5vw,4rem);
+    font-weight:900;
+    color:var(--primary);
+    text-shadow:
+        0 0 10px var(--primary),
+        0 0 25px var(--primary);
+}
+
+.logo-sub{
+    font-size:1.1rem;
+    letter-spacing:3px;
+    color:#ddd;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.stat-card,
+.challenge-card,
+.settings-card,
+.task-card,
+.medal-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:24px;
+    backdrop-filter:blur(12px);
+    box-shadow:
+        0 0 20px rgba(0,229,255,.15);
+}
+
+.stat-card{
+    text-align:center;
+    padding:20px;
+}
+
+.label{
+    display:block;
+    color:#aaa;
+    margin-bottom:8px;
+    font-size:.9rem;
+}
+
+.stat-card span:last-child{
+    display:block;
+    font-size:1.6rem;
+    font-weight:700;
+}
+
+.challenge-card{
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.challenge-title{
+    font-size:1.3rem;
+    color:var(--secondary);
+    margin-bottom:10px;
+}
+
+.progressbar{
+    width:100%;
+    height:18px;
+    background:#111827;
+    border-radius:20px;
+    margin-top:15px;
+    overflow:hidden;
+}
+
+#challengeProgress{
+    width:0%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        #00ff88,
+        #00e5ff
+    );
+    transition:.4s;
+}
+
+#challengeCounter{
+    margin-top:10px;
+    text-align:right;
+}
+
+.settings-card{
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.settings-card h2{
+    margin-bottom:20px;
+}
+
+.settings-grid{
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.setting label{
+    display:block;
+    margin-bottom:8px;
+}
+
+.setting input,
+.setting select{
+    width:100%;
+    padding:12px;
+    border-radius:12px;
+    border:none;
+    background:#20273a;
+    color:white;
+    font-size:1rem;
+}
+
+.skater-stage{
+    height:160px;
+    position:relative;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+#skater{
+    position:absolute;
+    left:0;
+    bottom:10px;
+    width:140px;
+}
+#skater::after{
+    content:"";
+    position:absolute;
+    left:10px;
+    bottom:-8px;
+    width:160px;
+    height:3px;
+    background:linear-gradient(
+        90deg,
+        #00e5ff,
+        transparent
+    );
+
+    box-shadow:
+        0 0 8px #00e5ff,
+        0 0 16px #00e5ff;
+}
+#skater img{
+    width:100%;
+    height:auto;
+    display:block;
+}
+
+.task-card{
+    padding:25px;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.task-header{
+    color:#ccc;
+    margin-bottom:15px;
+}
+
+.task{
+    font-size:clamp(3rem,8vw,5rem);
+    font-weight:900;
+    color:var(--primary);
+    text-shadow:
+        0 0 15px var(--primary);
+    margin-bottom:20px;
+}
+
+#answer{
+    width:100%;
+    max-width:350px;
+    padding:16px;
+    font-size:1.5rem;
+    border:none;
+    border-radius:15px;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.button-row{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    border-radius:14px;
+    padding:14px 18px;
+    font-size:1rem;
+    font-weight:700;
+    color:white;
+    transition:.25s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+#checkBtn{
+    background:var(--success);
+    color:black;
+}
+
+#newBtn{
+    background:var(--secondary);
+}
+
+#speakBtn{
+    background:#6a5cff;
+}
+
+#feedback{
+    min-height:60px;
+    margin-top:25px;
+    font-size:1.4rem;
+    font-weight:700;
+}
+
+.medal-card{
+    padding:20px;
+}
+
+#medals{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:15px;
+}
+
+.medal{
+    padding:12px 18px;
+    border-radius:30px;
+    background:rgba(0,229,255,.15);
+}
+
+.locked{
+    opacity:.4;
+}
+
+.correct{
+    color:var(--success);
+}
+
+.wrong{
+    color:var(--danger);
+}
+
+.skate-ride{
+    animation:ride 2.6s linear;
+}
+
+.skate-crash{
+    animation:crash 1.4s ease;
+}
+
+@keyframes ride{
+
+    from{
+        left:-140px;
+    }
+
+    to{
+        left:110%;
+    }
+}
+
+@keyframes crash{
+
+    0%{
+        transform:
+        translateX(0)
+        rotate(0deg);
+    }
+
+    20%{
+        transform:
+        translateX(25px)
+        rotate(70deg);
+    }
+
+    40%{
+        transform:
+        translateX(45px)
+        rotate(160deg);
+    }
+
+    60%{
+        transform:
+        translateX(25px)
+        rotate(240deg);
+    }
+
+    80%{
+        transform:
+        translateX(10px)
+        rotate(320deg);
+    }
+
+    100%{
+        transform:
+        translateX(0)
+        rotate(360deg);
+    }
+
+}
+
+#confettiContainer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    animation:fall 2s linear forwards;
+}
+
+@keyframes fall{
+
+    from{
+        transform:translateY(-50px);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:10px;
+    }
+
+    .task{
+        font-size:3rem;
+    }
+
+    button{
+        width:100%;
+    }
+
+    #answer{
+        max-width:100%;
+    }
+
+}

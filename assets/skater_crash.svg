@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300">
+
+    <!-- Schatten -->
+
+    <ellipse cx="160"
+             cy="255"
+             rx="90"
+             ry="20"
+             fill="#00000022"/>
+
+    <!-- Skateboard fliegt weg -->
+
+    <g transform="rotate(-25 250 170)">
+
+        <rect x="195"
+              y="170"
+              width="90"
+              height="16"
+              rx="8"
+              fill="#00e5ff"/>
+
+        <circle cx="210"
+                cy="195"
+                r="11"
+                fill="#222"/>
+
+        <circle cx="270"
+                cy="195"
+                r="11"
+                fill="#222"/>
+
+    </g>
+
+    <!-- Sterne -->
+
+    <text x="120"
+          y="40"
+          font-size="24">
+          ⭐
+    </text>
+
+    <text x="150"
+          y="22"
+          font-size="20">
+          ⭐
+    </text>
+
+    <text x="185"
+          y="38"
+          font-size="22">
+          ⭐
+    </text>
+
+    <!-- Beine -->
+
+    <line x1="145"
+          y1="150"
+          x2="110"
+          y2="210"
+          stroke="#444"
+          stroke-width="10"/>
+
+    <line x1="145"
+          y1="150"
+          x2="185"
+          y2="205"
+          stroke="#444"
+          stroke-width="10"/>
+
+    <!-- Hoodie -->
+
+    <g transform="rotate(35 150 130)">
+
+        <rect x="110"
+              y="95"
+              width="80"
+              height="80"
+              rx="15"
+              fill="#ff7b00"/>
+
+    </g>
+
+    <!-- Arme wild verteilt -->
+
+    <line x1="115"
+          y1="130"
+          x2="70"
+          y2="105"
+          stroke="#ffcc99"
+          stroke-width="8"/>
+
+    <line x1="185"
+          y1="130"
+          x2="230"
+          y2="160"
+          stroke="#ffcc99"
+          stroke-width="8"/>
+
+    <!-- Kopf -->
+
+    <circle cx="150"
+            cy="70"
+            r="42"
+            fill="#ffdbac"/>
+
+    <!-- Blonde Haare zerzaust -->
+
+    <path d="
+      M110 70
+      Q120 5 155 10
+      Q190 15 195 70
+      Q175 55 150 50
+      Q125 50 110 70"
+      fill="#f4d03f"/>
+
+    <path d="
+      M105 55
+      L85 30
+      L110 42
+      Z"
+      fill="#f4d03f"/>
+
+    <path d="
+      M195 55
+      L220 35
+      L198 45
+      Z"
+      fill="#f4d03f"/>
+
+    <!-- Augen als X -->
+
+    <line x1="135"
+          y1="62"
+          x2="143"
+          y2="70"
+          stroke="#222"
+          stroke-width="2"/>
+
+    <line x1="143"
+          y1="62"
+          x2="135"
+          y2="70"
+          stroke="#222"
+          stroke-width="2"/>
+
+    <line x1="157"
+          y1="62"
+          x2="165"
+          y2="70"
+          stroke="#222"
+          stroke-width="2"/>
+
+    <line x1="165"
+          y1="62"
+          x2="157"
+          y2="70"
+          stroke="#222"
+          stroke-width="2"/>
+
+    <!-- Oops-Mund -->
+
+    <ellipse cx="150"
+             cy="88"
+             rx="8"
+             ry="10"
+             fill="#333"/>
+
+    <!-- Sprechblase -->
+
+    <ellipse cx="235"
+             cy="70"
+             rx="45"
+             ry="24"
+             fill="white"/>
+
+    <text x="235"
+          y="77"
+          text-anchor="middle"
+          font-size="18"
+          font-family="Arial"
+          fill="#111">
+          OOPS!
+    </text>
+
+</svg>

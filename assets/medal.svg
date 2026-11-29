@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 300 300">
+
+    <!-- Neon-Schein -->
+
+    <circle cx="150"
+            cy="120"
+            r="90"
+            fill="#00e5ff22"/>
+
+    <!-- Bänder -->
+
+    <polygon points="
+        95,30
+        135,30
+        125,125
+        80,110"
+        fill="#ff3b5c"/>
+
+    <polygon points="
+        165,30
+        205,30
+        220,110
+        175,125"
+        fill="#6a5cff"/>
+
+    <!-- Medaillenring -->
+
+    <circle cx="150"
+            cy="150"
+            r="70"
+            fill="#d4af37"
+            stroke="#f7d774"
+            stroke-width="10"/>
+
+    <!-- Innerer Ring -->
+
+    <circle cx="150"
+            cy="150"
+            r="50"
+            fill="#ffd95b"/>
+
+    <!-- Rockstar-Stern -->
+
+    <polygon points="
+         150,105
+         162,135
+         194,138
+         170,158
+         178,190
+         150,172
+         122,190
+         130,158
+         106,138
+         138,135"
+         fill="#ff7b00"/>
+
+    <!-- Gitarren-Symbol -->
+
+    <text x="150"
+          y="255"
+          text-anchor="middle"
+          font-size="38"
+          font-family="Arial">
+          🎸
+    </text>
+
+    <!-- Glanz -->
+
+    <ellipse cx="130"
+             cy="130"
+             rx="15"
+             ry="8"
+             fill="#ffffff66"/>
+
+</svg>
