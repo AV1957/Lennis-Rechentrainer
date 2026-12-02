@@ -94,7 +94,7 @@ body{
 }
 
 .challenge-card{
-    padding:12px;
+    padding:10px;
     margin-bottom:12px;
 }
 
@@ -130,12 +130,12 @@ body{
 }
 
 .settings-card{
-    padding:12px;
-    margin-bottom:12px;
+    padding:10px;
+    margin-bottom:8px;
 }
 
 .settings-card h2{
-    margin-bottom:20px;
+    margin-bottom:10px;
 }
 
 .settings-grid{
@@ -164,18 +164,19 @@ body{
 .skater-stage{
     height:90px;
     position:relative;
-    overflow:hidden;
-    margin-bottom:20px;
+    overflow:visible;
+    margin-bottom:8px;
 }
 
 #skater{
     position:absolute;
     left:0;
-    bottom:10px;
-    width:80px;
+    bottom:-5px;
+    width:100px;
+    z-index:999;
 }
 #skater::after{
-    content:"";
+    
     position:absolute;
     left:10px;
     bottom:-8px;
@@ -198,9 +199,9 @@ body{
 }
 
 .task-card{
-    padding:25px;
+    padding:10px;
     text-align:center;
-    margin-bottom:20px;
+    margin-bottom:10px;
 }
 
 .task-header{
@@ -214,7 +215,7 @@ body{
     color:var(--primary);
     text-shadow:
         0 0 15px var(--primary);
-    margin-bottom:20px;
+    margin-bottom:8px;
 }
 
 #answer{
@@ -309,12 +310,34 @@ button:hover{
 
 @keyframes ride{
 
-    from{
+    0%{
         left:-140px;
+        transform:translateY(0) rotate(0deg);
     }
 
-    to{
+    35%{
+        transform:translateY(0) rotate(0deg);
+    }
+
+    45%{
+        transform:translateY(-25px) rotate(-8deg);
+    }
+
+    55%{
+        transform:translateY(-40px) rotate(0deg);
+    }
+
+    65%{
+        transform:translateY(-25px) rotate(8deg);
+    }
+
+    75%{
+        transform:translateY(0) rotate(0deg);
+    }
+
+    100%{
         left:110%;
+        transform:translateY(0) rotate(0deg);
     }
 }
 
@@ -401,6 +424,66 @@ button:hover{
 
     #answer{
         max-width:100%;
+    }
+
+}
+}
+    
+#dust{
+    #dust{
+    position:absolute;
+    width:70px;
+    height:70px;
+    left:40px;
+    bottom:0;
+    border-radius:50%;
+    background:white;
+    opacity:0;
+    z-index:999;
+    pointer-events:none;
+}
+
+#dust.active{
+    animation:dustPuff .7s ease-out;
+}
+
+#dust::before,
+#dust::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,.5);
+}
+
+#dust::before{
+    width:24px;
+    height:24px;
+    left:10px;
+    bottom:0;
+}
+
+#dust::after{
+    width:35px;
+    height:35px;
+    left:25px;
+    bottom:5px;
+}
+
+@keyframes dustPuff{
+
+    0%{
+        opacity:0;
+        transform:scale(.4);
+    }
+
+    20%{
+        opacity:1;
+        transform:scale(1);
+    }
+
+    100%{
+        opacity:0;
+        transform:scale(2);
     }
 
 }

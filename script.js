@@ -445,7 +445,15 @@ skater.classList.remove(
     void skater.offsetWidth;
 
     skater.classList.add("skate-ride");
+const dust =
+    document.getElementById("dust");
+	setTimeout(() => {
 
+    dust.classList.remove("active");
+    void dust.offsetWidth;
+    dust.classList.add("active");
+
+}, 1300);
     if(skaterImg){
         skaterImg.src =
           "assets/skater_ride.png";
