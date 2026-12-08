@@ -386,26 +386,33 @@ function unlockMedals(){
 
 function speak(text){
 
-    if(
-      !("speechSynthesis"
-      in window)
-    ){
-        return;
-    }
+    speechSynthesis.cancel();
+
+    const voices = speechSynthesis.getVoices();
+
+    const stefan = voices.find(
+        v => v.name.includes("Stefan")
+    );
 
     const utter =
-    new SpeechSynthesisUtterance(
-        text
-    );
+        new SpeechSynthesisUtterance(text);
+
+    if(stefan){
+        utter.voice = stefan;
+    }
 
     utter.lang = "de-DE";
-    utter.rate = 0.95;
-    utter.pitch = 0.9;
+    utter.rate = 1.0;
+    utter.pitch = 1.25;
 
-    speechSynthesis.speak(
-        utter
+    console.log(
+        "SPRECHE:",
+        text,
+        "MIT:",
+        utter.voice?.name
     );
 
+    speechSynthesis.speak(utter);
 }
 
 function speakTask(){
@@ -527,7 +534,7 @@ function createConfetti(){
         );
 
         piece.style.left =
-        Math.random()*100 + "vw";
+        Math.random()*20 + "vw";
 
         piece.style.background =
         [
